@@ -91,12 +91,37 @@ defaults write NSGlobalDomain InitialKeyRepeat -int 15
 # Set language and text formats
 # Note: if you’re in the US, replace `EUR` with `USD`, `Centimeters` with
 # `Inches`, `en_GB` with `en_US`, and `true` with `false`.
-defaults write NSGlobalDomain AppleLanguages -array "en-US" "ru-RU"
+defaults write NSGlobalDomain AppleLanguages -array "en-US" "uk-FI"
 defaults write NSGlobalDomain AppleLocale -string "en_US@currency=USD"
 defaults write NSGlobalDomain AppleMeasurementUnits -string "Centimeters"
 defaults write NSGlobalDomain AppleMetricUnits -bool true
 defaults write NSGlobalDomain AppleFirstWeekday -dict gregorian 2
 defaults write NSGlobalDomain AppleTemperatureUnit -string "Celsius"
+
+# Map Caps Lock to Control
+defaults -currentHost write NSGlobalDomain \
+  "com.apple.keyboard.modifiermapping.0-0-0" \
+  -array '{
+    HIDKeyboardModifierMappingDst = 30064771300;
+    HIDKeyboardModifierMappingSrc = 30064771129;
+  }'
+
+# Trackpad configs
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.enableSecondaryClick" -bool true
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.fiveFingerPinchSwipeGesture" -int 2
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.fourFingerHorizSwipeGesture" -int 2
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.fourFingerPinchSwipeGesture" -int 2
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.fourFingerVertSwipeGesture" -int 2
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.momentumScroll" -bool true
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.pinchGesture" -bool true
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.rotateGesture" -bool true
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.scrollBehavior" -int 2
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.threeFingerDragGesture" -bool false
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.threeFingerHorizSwipeGesture" -int 2
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.threeFingerTapGesture" -int 0
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.threeFingerVertSwipeGesture" -int 2
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.twoFingerDoubleTapGesture" -int 1
+defaults -currentHost write NSGlobalDomain "com.apple.trackpad.twoFingerFromRightEdgeSwipeGesture" -int 3
 
 ###############################################################################
 # Screen                                                                      #
@@ -118,6 +143,9 @@ defaults write com.apple.screencapture disable-shadow -bool true
 # Enable subpixel font rendering on non-Apple LCDs
 # Reference: https://github.com/kevinSuttle/macOS-Defaults/issues/17#issuecomment-266633501
 defaults write NSGlobalDomain AppleFontSmoothing -int 1
+
+# Glass effect keep to 1/4
+defaults write NSGlobalDomain NSGlassTintAmount -string "0.25"
 
 ###############################################################################
 # Finder                                                                      #
@@ -270,6 +298,7 @@ defaults write com.apple.dock show-recents -bool false
 
 # Set DDG as default search engine
 defaults write NSGlobalDomain NSPreferredWebServices '{ NSWebServicesProviderWebSearch = { NSDefaultDisplayName = DuckDuckGo; NSProviderIdentifier = "com.duckduckgo"; }; }';
+defaults write com.apple.Safari SearchProviderShortName -string "DuckDuckGo";
 
 # Privacy: don’t send search queries to Apple
 defaults write com.apple.Safari UniversalSearchEnabled -bool false
@@ -290,6 +319,7 @@ defaults write com.apple.Safari AutoOpenSafeDownloads -bool false
 
 # Show Safari’s bookmarks bar by default
 defaults write com.apple.Safari ShowFavoritesBar -bool true
+defaults write com.apple.Safari "ShowFavoritesBar-v2" -bool true
 
 # # Hide Safari’s sidebar in Top Sites
 # defaults write com.apple.Safari ShowSidebarInTopSites -bool false
@@ -368,11 +398,9 @@ defaults write com.apple.terminal SecureKeyboardEntry -bool false
 # defaults write com.apple.Terminal ShowLineMarks -int 0
 
 # Install OpenDark and OpenLight themes for Terminal
-open ./OneLight.terminal
-open ./OneDark.terminal
+ # Terminal profile imports moved to configure-terminal.
 
-defaults write com.apple.terminal "Default Window Settings" -string "OneDark"
-defaults write com.apple.terminal "Startup Window Settings" -string "OneDark"
+# Terminal profile selection moved to configure-terminal.
 
 ###############################################################################
 # Time Machine                                                                #
@@ -483,20 +511,12 @@ defaults write com.apple.messageshelper.MessageController SOInputLineSettings -d
 defaults write com.apple.messageshelper.MessageController SOInputLineSettings -dict-add "continuousSpellCheckingEnabled" -bool false
 
 ###############################################################################
-# Sublime Text                                                                #
-###############################################################################
-
-# Install Sublime Text settings and symlink to open from Terminal
-if [ -e "/Applications/Sublime Text.app" ]; then
-    cp -r ./Preferences.sublime-settings ~/Library/Application\ Support/Sublime\ Text/Packages/User/Preferences.sublime-settings 2> /dev/null
-    echo 'export PATH="/Applications/Sublime Text.app/Contents/SharedSupport/bin:$PATH"' >> ~/.zprofile
-fi
-
-###############################################################################
 # Kill affected applications                                                  #
 ###############################################################################
 
 echo "Done. Note that some of these changes require a logout/restart to take effect."
+
+# Restart Terminal manually after reviewing changes.
 
 for app in "Activity Monitor" \
     "Calendar" \
@@ -506,8 +526,6 @@ for app in "Activity Monitor" \
     "Mail" \
     "Messages" \
     "Photos" \
-    "Safari" \
-    "Sublime Text" \
-    "Terminal"; do
+    "Safari"; do
     killall "${app}" &> /dev/null
 done

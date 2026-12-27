@@ -15,8 +15,8 @@
 [pull]
     rebase = false
 [core]
-    excludesfile = SUBSTITUTE_GITIGNORE
-    editor = vim
+    excludesfile = ~/.config/git/ignore
+    editor = nvim
 [advice]
     addIgnoredFile = false
 [init]

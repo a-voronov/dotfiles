@@ -1,0 +1,42 @@
+export VISUAL=nvim
+export EDITOR=$VISUAL
+
+# Makes color constants available
+autoload -U colors
+colors
+
+# Enable colored output from ls, etc. on FreeBSD-based systems
+export CLICOLOR=1
+
+# Modify the prompt to contain git branch name if applicable
+git_prompt_info() {
+  current_branch=$(git rev-parse --abbrev-ref HEAD 2> /dev/null)
+  if [[ -n $current_branch ]]; then
+    echo " (%{$fg_bold[yellow]%}$current_branch%{$reset_color%})"
+  fi
+}
+
+setopt promptsubst
+
+alias gti="git"
+alias :e="nvim"
+alias ll='ls -alF'
+alias la='ls -A'
+
+# Allow exported PS1 variable to override default prompt.
+if ! env | grep -q '^PS1='; then
+  PS1='${SSH_CONNECTION+"%{$fg_bold[green]%}%n@%m:"}🌞 %{$fg_bold[blue]%}%~%{$reset_color%}$(git_prompt_info) \$ '
+fi
+
+# Load and run compinit
+autoload -U compinit && compinit -i
+
+# Don't highlight pasted text
+unset zle_bracketed_paste
+
+# VSCode as code in CLI
+export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+
+# Activate mise
+export PATH="$HOME/.local/bin:$PATH"
+eval "$(mise activate zsh)"

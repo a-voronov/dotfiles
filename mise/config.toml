@@ -1,0 +1,18 @@
+[tools]
+neovim = "latest"
+tmux = "latest"
+xcodes = "latest"
+ripgrep = "latest"
+fd = "latest"
+fzf = "latest"
+bat = "latest"
+jq = "latest"
+uv = "latest"
+gh = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "python", "ruby"]
+
+[tasks.bootstrap]
+description = "Complete workstation setup"
+depends = ["install-tree"]

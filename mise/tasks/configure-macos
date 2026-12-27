@@ -1,0 +1,4 @@
+#!/bin/bash
+#MISE description="Apply existing macOS preferences (opt-in)"
+set -e
+bash "$HOME/.dotfiles/macos/defaults.sh"

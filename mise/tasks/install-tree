@@ -1,0 +1,14 @@
+#!/bin/bash
+#MISE description="Build and install original Unix tree"
+set -euo pipefail
+export PATH="$HOME/.local/bin:$PATH"
+if [[ -x "$HOME/.local/bin/tree" ]]; then
+    exit 0
+fi
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+git clone --depth 1 https://github.com/Old-Man-Programmer/tree.git "$tmp/tree"
+cd "$tmp/tree"
+make CC=/usr/bin/clang CFLAGS="-O2" CPPFLAGS=""
+mkdir -p "$HOME/.local/bin" "$HOME/.local/share/man/man1"
+make PREFIX="$HOME/.local" MANDIR="$HOME/.local/share/man" install
