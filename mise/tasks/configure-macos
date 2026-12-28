@@ -1,4 +1,6 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #MISE description="Apply existing macOS preferences (opt-in)"
-set -e
+
+set -euo pipefail
+
 bash "$HOME/.dotfiles/macos/defaults.sh"

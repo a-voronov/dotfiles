@@ -2,3 +2,6 @@
 "~/.zshrc" = { source = "~/.dotfiles/zsh/zshrc", mode = "symlink" }
 "~/.config/git/config" = { source = "~/.dotfiles/git/config", mode = "symlink" }
 "~/.config/git/ignore" = { source = "~/.dotfiles/git/ignore", mode = "symlink" }
+"~/.tmux.conf" = { source = "~/.dotfiles/tmux/tmux.conf", mode = "symlink" }
+"~/.config/tmux-powerline" = { source = "~/.dotfiles/tmux/powerline", mode = "symlink" }
+"~/.config/nvim" = { source = "~/.dotfiles/nvim", mode = "symlink" }

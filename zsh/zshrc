@@ -34,6 +34,12 @@ autoload -U compinit && compinit -i
 # Don't highlight pasted text
 unset zle_bracketed_paste
 
+# macOS never sets XDG_RUNTIME_DIR, so nvim falls back to $TMPDIR/nvim.$USER/<random> - 82 chars.
+# Sockets created under it overflow the ~103 char unix socket path limit,
+# which breaks any nvim plugin that opens one (fzf-lua does, at startup).
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-$HOME/.run}"
+[ -d "$XDG_RUNTIME_DIR" ] || { mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"; }
+
 # VSCode as code in CLI
 export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 

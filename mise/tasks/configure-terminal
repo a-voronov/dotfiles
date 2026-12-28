@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #MISE description="Import and configure Terminal profiles"
 
 set -euo pipefail
@@ -7,5 +7,4 @@ open "$HOME/.dotfiles/terminal/OneLight.terminal"
 open "$HOME/.dotfiles/terminal/OneDark.terminal"
 
 defaults write com.apple.terminal "Default Window Settings" -string "OneDark"
-
 defaults write com.apple.terminal "Startup Window Settings" -string "OneDark"

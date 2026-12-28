@@ -1,7 +1,6 @@
 [tools]
-neovim = "latest"
 tmux = "latest"
-xcodes = "latest"
+neovim = "latest"
 ripgrep = "latest"
 fd = "latest"
 fzf = "latest"
@@ -9,10 +8,19 @@ bat = "latest"
 jq = "latest"
 uv = "latest"
 gh = "latest"
+xcodes = "latest"
+godot = "latest"
+blender = "latest"
+node = "lts"
+tree-sitter = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node", "python", "ruby"]
 
 [tasks.bootstrap]
 description = "Complete workstation setup"
-depends = ["install-tree"]
+depends = [
+    "install-tree",
+    "install-tpm",
+    "install-fonts",
+]

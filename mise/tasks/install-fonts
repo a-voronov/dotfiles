@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+#MISE description="Install Hack Nerd Font and configure Terminal"
+
+set -euo pipefail
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+curl -fsSL \
+    https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Hack.zip \
+    -o "$tmp/font.zip"
+
+mkdir -p "$HOME/Library/Fonts"
+
+unzip -jn "$tmp/font.zip" 'HackNerdFontMono-*.ttf' \
+    -d "$HOME/Library/Fonts"
+
+osascript <<'EOF'
+tell application "Terminal"
+    set font name of default settings to "HackNFM-Regular"
+end tell
+EOF

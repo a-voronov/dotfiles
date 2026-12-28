@@ -1,6 +1,0 @@
-#!/bin/bash
-#MISE description="Preview unused tool versions"
-set -e
-cd "$HOME"
-mise prune --dry-run
-echo "To remove unused tools, run: mise prune --tools"
